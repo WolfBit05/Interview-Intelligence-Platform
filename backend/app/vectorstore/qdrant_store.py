@@ -91,27 +91,37 @@ def insert_chunks(
         points
     )
 
+    print("Points after upload:", client.get_collection(COLLECTION).points_count)
+
 def search_chunks(
     query_vector,
-    doc_category,
-    limit=3
+    doc_category=None,
+    limit=8 
 ):
+
+    query_filter = None
+
+    if doc_category is not None:
+
+        query_filter = Filter(
+            must=[
+                FieldCondition(
+                    key="doc_category",
+                    match=MatchValue(
+                        value=doc_category
+                    )
+                )
+            ]
+        )
 
     results = client.query_points(
         collection_name=COLLECTION,
         query=query_vector,
         limit=limit,
         with_payload=True,
-        query_filter = Filter(
-            must=[
-                FieldCondition(
-                    key = "doc_category",
-                    match = MatchValue(
-                        value = doc_category
-                    )
-                )
-            ]
-        )
+        query_filter = query_filter
     )
+
+    print("Qdrant returned points:", len(results.points))
 
     return results.points
