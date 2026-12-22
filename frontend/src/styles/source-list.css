@@ -1,0 +1,87 @@
+
+.sources-section {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.sources-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.sources-heading > span:first-child {
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.source-count {
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.source-item {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.source-item summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.source-item summary::before {
+  content: '›';
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.source-item[open] summary::before {
+  content: '⌄';
+}
+
+.source-filename {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.source-meta {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.source-score {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.source-item > p {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}

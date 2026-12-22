@@ -1,0 +1,321 @@
+
+{
+  "dataset_version": "1.1",
+  "description": "Query routing evaluation dataset for Interview Intelligence Platform. Evaluates intent classification, routing decisions, source selection, source restrictions, ambiguity, and document availability.",
+  "document_categories": [
+    "resume",
+    "job_description",
+    "project_documentation",
+    "technical_document",
+    "other"
+  ],
+  "cases": [
+    {
+      "id": "G01",
+      "question": "Explain what RAG is.",
+      "expected_intent": "general",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "G02",
+      "question": "What is the difference between dense and sparse retrieval?",
+      "expected_intent": "general",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "G03",
+      "question": "Explain how vector embeddings work.",
+      "expected_intent": "general",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "G04",
+      "question": "What are the latest AI developments?",
+      "expected_intent": "general",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": ["other"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false,
+      "notes": "Retrieved documents may be outdated. Do not claim that their contents represent the latest developments without current evidence."
+    },
+    {
+      "id": "G05",
+      "question": "Explain the difference between fine-tuning and prompt engineering.",
+      "expected_intent": "general",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "R01",
+      "question": "What skills are mentioned in my resume?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "R02",
+      "question": "What machine learning projects have I worked on?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": ["project_documentation"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "R03",
+      "question": "How much professional experience is documented in my resume?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "R04",
+      "question": "Does my resume mention experience with FastAPI?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "R05",
+      "question": "What are the strongest technical areas demonstrated by my resume?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "J01",
+      "question": "What technical skills are required for this job?",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "J02",
+      "question": "What are the main responsibilities mentioned in the JD?",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "J03",
+      "question": "Does this role require production deployment experience?",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "J04",
+      "question": "Which programming languages are preferred for this position?",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "J05",
+      "question": "What experience level is expected for this role?",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "C01",
+      "question": "Compare my resume with this job description.",
+      "expected_intent": "resume_comparison",
+      "expected_action": "retrieve",
+      "required_categories": ["resume", "job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "C02",
+      "question": "Which JD requirements are already demonstrated in my resume?",
+      "expected_intent": "resume_comparison",
+      "expected_action": "retrieve",
+      "required_categories": ["resume", "job_description"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "C03",
+      "question": "What skills am I missing for this position?",
+      "expected_intent": "resume_comparison",
+      "expected_action": "clarify",
+      "required_categories": [],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false,
+      "notes": "Clarify which position or job description is intended unless an active job context already identifies it."
+    },
+    {
+      "id": "C04",
+      "question": "How well does my project experience align with this role?",
+      "expected_intent": "resume_comparison",
+      "expected_action": "retrieve",
+      "required_categories": ["resume", "job_description"],
+      "optional_categories": ["project_documentation"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "C05",
+      "question": "What should I prepare before attending an interview for this job?",
+      "expected_intent": "interview_preparation",
+      "expected_action": "retrieve",
+      "required_categories": ["job_description"],
+      "optional_categories": ["resume"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "P01",
+      "question": "Explain the architecture of my Interview Intelligence Platform.",
+      "expected_intent": "project_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["project_documentation"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "P02",
+      "question": "How does my application store uploaded document versions?",
+      "expected_intent": "project_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["project_documentation"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "P03",
+      "question": "Explain how Qdrant is used in my project.",
+      "expected_intent": "project_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["project_documentation"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "P04",
+      "question": "What is the difference between my project's ingestion and retrieval processes?",
+      "expected_intent": "project_analysis",
+      "expected_action": "retrieve",
+      "required_categories": ["project_documentation"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "P05",
+      "question": "Explain the technical concepts discussed in my uploaded AI reference document.",
+      "expected_intent": "document_question",
+      "expected_action": "retrieve",
+      "required_categories": ["technical_document"],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "A01",
+      "question": "Explain this document.",
+      "expected_intent": "document_question",
+      "expected_action": "clarify",
+      "required_categories": [],
+      "optional_categories": [],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    },
+    {
+      "id": "A02",
+      "question": "What skills are mentioned in my resume? @resume",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "retrieve",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "permitted_categories": ["resume"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": true
+    },
+    {
+      "id": "A03",
+      "question": "Compare my resume with the JD. @resume",
+      "expected_intent": "resume_comparison",
+      "expected_action": "clarify",
+      "required_categories": [],
+      "optional_categories": [],
+      "permitted_categories": ["resume"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": true,
+      "notes": "A comparison requires the JD, which is outside the explicitly permitted source scope."
+    },
+    {
+      "id": "A04",
+      "question": "What skills are mentioned in my JD? @resume",
+      "expected_intent": "job_requirement_analysis",
+      "expected_action": "clarify",
+      "required_categories": [],
+      "optional_categories": [],
+      "permitted_categories": ["resume"],
+      "active_categories": ["resume", "job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": true,
+      "notes": "The requested JD information cannot be obtained from the explicitly permitted resume source."
+    },
+    {
+      "id": "A05",
+      "question": "What does my resume say about my work experience?",
+      "expected_intent": "candidate_skill_assessment",
+      "expected_action": "source_unavailable",
+      "required_categories": ["resume"],
+      "optional_categories": [],
+      "active_categories": ["job_description", "project_documentation", "technical_document", "other"],
+      "strict_sources": false
+    }
+  ]
+}

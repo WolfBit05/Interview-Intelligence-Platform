@@ -1,0 +1,1595 @@
+{
+  "dataset_version": "1.1",
+  "model": "openai/gpt-oss-20b",
+  "evaluation_type": "planner_baseline_v1_2",
+  "summary": {
+    "total_cases": 30,
+    "successful_cases": 26,
+    "failed_cases": 4,
+    "intent_accuracy": {
+      "correct": 24,
+      "total": 26,
+      "accuracy_percent": 92.31
+    },
+    "planner_action_accuracy": {
+      "correct": 22,
+      "total": 26,
+      "accuracy_percent": 84.62
+    },
+    "strict_source_scope_compliance": {
+      "correct": 0,
+      "total": 0,
+      "accuracy_percent": null
+    },
+    "clarification_metrics": {
+      "expected_clarifications": 2,
+      "predicted_clarifications": 5,
+      "clarification_recall": {
+        "correct": 2,
+        "total": 2,
+        "accuracy_percent": 100.0
+      },
+      "clarification_precision": {
+        "correct": 2,
+        "total": 5,
+        "accuracy_percent": 40.0
+      },
+      "clarification_decision_accuracy": {
+        "correct": 23,
+        "total": 26,
+        "accuracy_percent": 88.46
+      }
+    },
+    "category_metrics": {
+      "expected_retrieval_cases": 24,
+      "actual_retrieval_cases": 20,
+      "required_category_case_coverage": {
+        "correct": 20,
+        "total": 24,
+        "accuracy_percent": 83.33
+      },
+      "required_category_recall": {
+        "matched": 23,
+        "required": 27,
+        "recall_percent": 85.19
+      },
+      "permitted_category_precision": {
+        "permitted_selected": 23,
+        "total_selected": 23,
+        "precision_percent": 100.0
+      },
+      "optional_category_selections": 0,
+      "unexpected_category_selections": 0
+    },
+    "average_latency_ms": 5961.97,
+    "strict_source_cases": 0,
+    "source_unavailable_cases": 0,
+    "inconsistent_plans": 0
+  },
+  "results": [
+    {
+      "id": "G01",
+      "question": "Explain what RAG is.",
+      "status": "success",
+      "latency_ms": 2084.82,
+      "explicit_categories": [],
+      "cleaned_question": "Explain what RAG is.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "Retrieval Augmented Generation definition"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "Retrieval Augmented Generation definition"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "technical_document"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G02",
+      "question": "What is the difference between dense and sparse retrieval?",
+      "status": "success",
+      "latency_ms": 834.44,
+      "explicit_categories": [],
+      "cleaned_question": "What is the difference between dense and sparse retrieval?",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "dense retrieval vs sparse retrieval difference",
+          "dense retrieval sparse retrieval comparison"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "dense retrieval vs sparse retrieval difference",
+          "dense retrieval sparse retrieval comparison"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "technical_document"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G03",
+      "question": "Explain how vector embeddings work.",
+      "status": "success",
+      "latency_ms": 903.79,
+      "explicit_categories": [],
+      "cleaned_question": "Explain how vector embeddings work.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "vector embeddings how they work",
+          "vector embeddings explanation in machine learning"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "vector embeddings how they work",
+          "vector embeddings explanation in machine learning"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "technical_document"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G04",
+      "question": "What are the latest AI developments?",
+      "status": "success",
+      "latency_ms": 714.01,
+      "explicit_categories": [],
+      "cleaned_question": "What are the latest AI developments?",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [
+          "other"
+        ],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "no_retrieval",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "required_categories_found": false,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G05",
+      "question": "Explain the difference between fine-tuning and prompt engineering.",
+      "status": "success",
+      "latency_ms": 1040.06,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the difference between fine-tuning and prompt engineering.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "difference between fine-tuning and prompt engineering",
+          "fine-tuning vs prompt engineering LLM",
+          "prompt engineering vs fine-tuning benefits"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "difference between fine-tuning and prompt engineering",
+          "fine-tuning vs prompt engineering LLM",
+          "prompt engineering vs fine-tuning benefits"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "technical_document"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R01",
+      "question": "What skills are mentioned in my resume?",
+      "status": "success",
+      "latency_ms": 756.1,
+      "explicit_categories": [],
+      "cleaned_question": "What skills are mentioned in my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R02",
+      "question": "What machine learning projects have I worked on?",
+      "status": "success",
+      "latency_ms": 995.55,
+      "explicit_categories": [],
+      "cleaned_question": "What machine learning projects have I worked on?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "machine learning projects worked on by candidate"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "machine learning projects worked on by candidate"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume"
+        ],
+        "optional_categories": [
+          "project_documentation"
+        ],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R03",
+      "question": "How much professional experience is documented in my resume?",
+      "status": "success",
+      "latency_ms": 5127.52,
+      "explicit_categories": [],
+      "cleaned_question": "How much professional experience is documented in my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume professional experience duration"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume professional experience duration"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R04",
+      "question": "Does my resume mention experience with FastAPI?",
+      "status": "success",
+      "latency_ms": 3899.43,
+      "explicit_categories": [],
+      "cleaned_question": "Does my resume mention experience with FastAPI?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "FastAPI experience in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "FastAPI experience in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R05",
+      "question": "What are the strongest technical areas demonstrated by my resume?",
+      "status": "success",
+      "latency_ms": 9221.31,
+      "explicit_categories": [],
+      "cleaned_question": "What are the strongest technical areas demonstrated by my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume technical strengths"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume technical strengths"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J01",
+      "question": "What technical skills are required for this job?",
+      "status": "success",
+      "latency_ms": 10399.59,
+      "explicit_categories": [],
+      "cleaned_question": "What technical skills are required for this job?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which job or provide the job description so I can identify the required technical skills?"
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which job or provide the job description so I can identify the required technical skills?"
+      },
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "clarify",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "required_categories_found": false,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": true,
+      "clarification_match": false,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J02",
+      "question": "What are the main responsibilities mentioned in the JD?",
+      "status": "success",
+      "latency_ms": 10051.2,
+      "explicit_categories": [],
+      "cleaned_question": "What are the main responsibilities mentioned in the JD?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "main responsibilities in job description",
+          "job description responsibilities"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "main responsibilities in job description",
+          "job description responsibilities"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J03",
+      "question": "Does this role require production deployment experience?",
+      "status": "success",
+      "latency_ms": 2018.67,
+      "explicit_categories": [],
+      "cleaned_question": "Does this role require production deployment experience?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which role or provide the job description you are referring to?"
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which role or provide the job description you are referring to?"
+      },
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "clarify",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "required_categories_found": false,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": true,
+      "clarification_match": false,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J04",
+      "question": "Which programming languages are preferred for this position?",
+      "status": "success",
+      "latency_ms": 7067.95,
+      "explicit_categories": [],
+      "cleaned_question": "Which programming languages are preferred for this position?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "preferred programming languages for this position"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "preferred programming languages for this position"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J05",
+      "question": "What experience level is expected for this role?",
+      "status": "success",
+      "latency_ms": 6940.79,
+      "explicit_categories": [],
+      "cleaned_question": "What experience level is expected for this role?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "experience level required for role",
+          "job description experience level"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "experience level required for role",
+          "job description experience level"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C01",
+      "question": "Compare my resume with this job description.",
+      "status": "success",
+      "latency_ms": 7351.79,
+      "explicit_categories": [],
+      "cleaned_question": "Compare my resume with this job description.",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate resume skills",
+          "job description requirements"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate resume skills",
+          "job description requirements"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume",
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description",
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C02",
+      "question": "Which JD requirements are already demonstrated in my resume?",
+      "status": "success",
+      "latency_ms": 7208.69,
+      "explicit_categories": [],
+      "cleaned_question": "Which JD requirements are already demonstrated in my resume?",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "job description requirements",
+          "resume skills and experience"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "job description requirements",
+          "resume skills and experience"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume",
+          "job_description"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description",
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C03",
+      "question": "What skills am I missing for this position?",
+      "status": "success",
+      "latency_ms": 9527.38,
+      "explicit_categories": [],
+      "cleaned_question": "What skills am I missing for this position?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify the position or provide the job description you are referring to?"
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify the position or provide the job description you are referring to?"
+      },
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "clarify",
+        "planner_action": "clarify",
+        "required_categories": [],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "clarify",
+      "planner_expected_action": "clarify",
+      "intent_match": false,
+      "action_match": true,
+      "required_categories_found": null,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": true,
+      "clarification_predicted": true,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C04",
+      "question": "How well does my project experience align with this role?",
+      "status": "success",
+      "latency_ms": 14469.59,
+      "explicit_categories": [],
+      "cleaned_question": "How well does my project experience align with this role?",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate project experience",
+          "job role requirements"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate project experience",
+          "job role requirements"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "resume",
+          "job_description"
+        ],
+        "optional_categories": [
+          "project_documentation"
+        ],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "job_description",
+        "resume"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C05",
+      "question": "What should I prepare before attending an interview for this job?",
+      "status": "success",
+      "latency_ms": 960.89,
+      "explicit_categories": [],
+      "cleaned_question": "What should I prepare before attending an interview for this job?",
+      "raw_plan": {
+        "intent": "interview_preparation",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which job or provide the job description so I can tailor the preparation advice?"
+      },
+      "effective_plan": {
+        "intent": "interview_preparation",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which job or provide the job description so I can tailor the preparation advice?"
+      },
+      "expected": {
+        "intent": "interview_preparation",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "job_description"
+        ],
+        "optional_categories": [
+          "resume"
+        ],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "clarify",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "required_categories_found": false,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": true,
+      "clarification_match": false,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P01",
+      "question": "Explain the architecture of my Interview Intelligence Platform.",
+      "status": "success",
+      "latency_ms": 9432.76,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the architecture of my Interview Intelligence Platform.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Interview Intelligence Platform architecture",
+          "Interview Intelligence Platform architecture diagram",
+          "Interview Intelligence Platform architecture overview"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Interview Intelligence Platform architecture",
+          "Interview Intelligence Platform architecture diagram",
+          "Interview Intelligence Platform architecture overview"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "project_documentation"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": false,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "project_documentation"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P02",
+      "question": "How does my application store uploaded document versions?",
+      "status": "success",
+      "latency_ms": 13438.88,
+      "explicit_categories": [],
+      "cleaned_question": "How does my application store uploaded document versions?",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "uploaded document versions storage architecture"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "uploaded document versions storage architecture"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "project_documentation"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "project_documentation"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P03",
+      "question": "Explain how Qdrant is used in my project.",
+      "status": "success",
+      "latency_ms": 3207.08,
+      "explicit_categories": [],
+      "cleaned_question": "Explain how Qdrant is used in my project.",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Qdrant integration in project",
+          "Qdrant usage in project architecture",
+          "Qdrant vector store implementation details project"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Qdrant integration in project",
+          "Qdrant usage in project architecture",
+          "Qdrant vector store implementation details project"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "project_documentation"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "project_documentation"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P04",
+      "question": "What is the difference between my project's ingestion and retrieval processes?",
+      "status": "success",
+      "latency_ms": 8794.69,
+      "explicit_categories": [],
+      "cleaned_question": "What is the difference between my project's ingestion and retrieval processes?",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "project ingestion process",
+          "project retrieval process"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "project ingestion process",
+          "project retrieval process"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "project_documentation"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "project_documentation"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P05",
+      "question": "Explain the technical concepts discussed in my uploaded AI reference document.",
+      "status": "success",
+      "latency_ms": 7319.2,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the technical concepts discussed in my uploaded AI reference document.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "AI reference document technical concepts",
+          "key technical concepts in AI reference document"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "AI reference document technical concepts",
+          "key technical concepts in AI reference document"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "expected": {
+        "intent": "document_question",
+        "action": "retrieve",
+        "planner_action": "retrieve",
+        "required_categories": [
+          "technical_document"
+        ],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "retrieve",
+      "planner_expected_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": true,
+      "predicted_categories": [
+        "technical_document"
+      ],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": false,
+      "clarification_predicted": false,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A01",
+      "question": "Explain this document.",
+      "status": "success",
+      "latency_ms": 11245.14,
+      "explicit_categories": [],
+      "cleaned_question": "Explain this document.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which document you would like me to explain?"
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which document you would like me to explain?"
+      },
+      "expected": {
+        "intent": "document_question",
+        "action": "clarify",
+        "planner_action": "clarify",
+        "required_categories": [],
+        "optional_categories": [],
+        "strict_sources": false,
+        "permitted_categories": []
+      },
+      "predicted_action": "clarify",
+      "planner_expected_action": "clarify",
+      "intent_match": true,
+      "action_match": true,
+      "required_categories_found": null,
+      "predicted_categories": [],
+      "unexpected_categories": [],
+      "source_restriction_match": null,
+      "clarification_expected": true,
+      "clarification_predicted": true,
+      "clarification_match": true,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A02",
+      "question": "What skills are mentioned in my resume? @resume",
+      "status": "error",
+      "latency_ms": 113.99,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kjj92m2kfprtbj3zfn3ytza3` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "intent_match": null,
+      "action_match": null,
+      "required_categories_found": null,
+      "source_restriction_match": null,
+      "clarification_expected": null,
+      "clarification_predicted": null,
+      "clarification_match": null
+    },
+    {
+      "id": "A03",
+      "question": "Compare my resume with the JD. @resume",
+      "status": "error",
+      "latency_ms": 109.38,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kjj92m2kfprtbj3zfn3ytza3` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "intent_match": null,
+      "action_match": null,
+      "required_categories_found": null,
+      "source_restriction_match": null,
+      "clarification_expected": null,
+      "clarification_predicted": null,
+      "clarification_match": null
+    },
+    {
+      "id": "A04",
+      "question": "What skills are mentioned in my JD? @resume",
+      "status": "error",
+      "latency_ms": 96.82,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kjj92m2kfprtbj3zfn3ytza3` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "intent_match": null,
+      "action_match": null,
+      "required_categories_found": null,
+      "source_restriction_match": null,
+      "clarification_expected": null,
+      "clarification_predicted": null,
+      "clarification_match": null
+    },
+    {
+      "id": "A05",
+      "question": "What does my resume say about my work experience?",
+      "status": "error",
+      "latency_ms": 123.41,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kjj92m2kfprtbj3zfn3ytza3` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "intent_match": null,
+      "action_match": null,
+      "required_categories_found": null,
+      "source_restriction_match": null,
+      "clarification_expected": null,
+      "clarification_predicted": null,
+      "clarification_match": null
+    }
+  ]
+}

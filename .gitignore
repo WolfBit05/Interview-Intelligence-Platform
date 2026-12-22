@@ -3,3 +3,7 @@ venv/
 .env
 __pycache__/
 *.pyc
+# Backend runtime data
+backend/app/uploads/
+backend/data/
+backend/qdrant_storage/

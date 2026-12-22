@@ -1,0 +1,102 @@
+
+.conversation-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-section {
+  width: min(760px, 90%);
+  margin: auto;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.welcome-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 30px;
+}
+
+.welcome-section h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 650;
+  letter-spacing: -1.2px;
+}
+
+.welcome-section > p {
+  max-width: 520px;
+  margin: 14px auto 38px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  text-align: left;
+}
+
+.suggestion-card {
+  padding: 20px 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.suggestion-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.suggestion-card > span {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.suggestion-card h3 {
+  margin: 15px 0 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.suggestion-card p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.workspace-footer {
+  padding: 13px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    padding: 35px 0;
+  }
+}

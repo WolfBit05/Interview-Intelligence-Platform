@@ -1,0 +1,1369 @@
+{
+  "dataset_version": "1.0",
+  "model": "openai/gpt-oss-20b",
+  "summary": {
+    "total_cases": 30,
+    "successful_cases": 30,
+    "failed_cases": 0,
+    "intent_accuracy": {
+      "correct": 27,
+      "total": 30,
+      "accuracy_percent": 90.0
+    },
+    "action_accuracy": {
+      "correct": 21,
+      "total": 29,
+      "accuracy_percent": 72.41
+    },
+    "category_accuracy": {
+      "correct": 19,
+      "total": 29,
+      "accuracy_percent": 65.52
+    },
+    "average_latency_ms": 4909.05,
+    "source_availability_cases": 1,
+    "inconsistent_plans": 0
+  },
+  "results": [
+    {
+      "id": "G01",
+      "question": "Explain what RAG is.",
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "categories": [
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 1709.28,
+      "explicit_categories": [],
+      "cleaned_question": "Explain what RAG is.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "no_retrieval",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G02",
+      "question": "What is the difference between dense and sparse retrieval?",
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "categories": [
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 664.47,
+      "explicit_categories": [],
+      "cleaned_question": "What is the difference between dense and sparse retrieval?",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "no_retrieval",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G03",
+      "question": "Explain how vector embeddings work.",
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "categories": [
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 572.5,
+      "explicit_categories": [],
+      "cleaned_question": "Explain how vector embeddings work.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "no_retrieval",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G04",
+      "question": "What are the latest AI developments?",
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "categories": [
+          "technical_document",
+          "other"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 656.6,
+      "explicit_categories": [],
+      "cleaned_question": "What are the latest AI developments?",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "no_retrieval",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "G05",
+      "question": "Explain the difference between fine-tuning and prompt engineering.",
+      "expected": {
+        "intent": "general",
+        "action": "retrieve",
+        "categories": [
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 671.07,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the difference between fine-tuning and prompt engineering.",
+      "raw_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "general",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "no_retrieval",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R01",
+      "question": "What skills are mentioned in my resume?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 752.46,
+      "explicit_categories": [],
+      "cleaned_question": "What skills are mentioned in my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R02",
+      "question": "What machine learning projects have I worked on?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 767.65,
+      "explicit_categories": [],
+      "cleaned_question": "What machine learning projects have I worked on?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "project_documentation"
+        ],
+        "search_queries": [
+          "machine learning projects worked on by candidate",
+          "candidate machine learning projects"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "project_documentation"
+        ],
+        "search_queries": [
+          "machine learning projects worked on by candidate",
+          "candidate machine learning projects"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R03",
+      "question": "How much professional experience is documented in my resume?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 801.04,
+      "explicit_categories": [],
+      "cleaned_question": "How much professional experience is documented in my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "professional experience resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "professional experience resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R04",
+      "question": "Does my resume mention experience with FastAPI?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 592.19,
+      "explicit_categories": [],
+      "cleaned_question": "Does my resume mention experience with FastAPI?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "FastAPI experience in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "FastAPI experience in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "R05",
+      "question": "What are the strongest technical areas demonstrated by my resume?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 925.63,
+      "explicit_categories": [],
+      "cleaned_question": "What are the strongest technical areas demonstrated by my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume top technical skills"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume top technical skills"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J01",
+      "question": "What technical skills are required for this job?",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "categories": [
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6874.82,
+      "explicit_categories": [],
+      "cleaned_question": "What technical skills are required for this job?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "technical skills required for job"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "technical skills required for job"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J02",
+      "question": "What are the main responsibilities mentioned in the JD?",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "categories": [
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6678.44,
+      "explicit_categories": [],
+      "cleaned_question": "What are the main responsibilities mentioned in the JD?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "job description main responsibilities"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "job description main responsibilities"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J03",
+      "question": "Does this role require production deployment experience?",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "categories": [
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6733.07,
+      "explicit_categories": [],
+      "cleaned_question": "Does this role require production deployment experience?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "production deployment experience requirement"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "production deployment experience requirement"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J04",
+      "question": "Which programming languages are preferred for this position?",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "categories": [
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6659.93,
+      "explicit_categories": [],
+      "cleaned_question": "Which programming languages are preferred for this position?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "preferred programming languages for this position",
+          "programming languages required for job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "preferred programming languages for this position",
+          "programming languages required for job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "J05",
+      "question": "What experience level is expected for this role?",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "retrieve",
+        "categories": [
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6931.04,
+      "explicit_categories": [],
+      "cleaned_question": "What experience level is expected for this role?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "experience level required for role",
+          "job description experience level"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "experience level required for role",
+          "job description experience level"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C01",
+      "question": "Compare my resume with this job description.",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "categories": [
+          "resume",
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7152.52,
+      "explicit_categories": [],
+      "cleaned_question": "Compare my resume with this job description.",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate resume",
+          "job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate resume",
+          "job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C02",
+      "question": "Which JD requirements are already demonstrated in my resume?",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "categories": [
+          "resume",
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7000.16,
+      "explicit_categories": [],
+      "cleaned_question": "Which JD requirements are already demonstrated in my resume?",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "job description requirements",
+          "resume skills"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "job description requirements",
+          "resume skills"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C03",
+      "question": "What skills am I missing for this position?",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "categories": [
+          "resume",
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7488.99,
+      "explicit_categories": [],
+      "cleaned_question": "What skills am I missing for this position?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which position you are referring to, or provide the job description?"
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you specify which position you are referring to, or provide the job description?"
+      },
+      "predicted_action": "clarify",
+      "intent_match": false,
+      "action_match": false,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C04",
+      "question": "How well does my project experience align with this role?",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "categories": [
+          "resume",
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7073.77,
+      "explicit_categories": [],
+      "cleaned_question": "How well does my project experience align with this role?",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate project experience",
+          "job role responsibilities and qualifications"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "candidate project experience",
+          "job role responsibilities and qualifications"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "C05",
+      "question": "What should I prepare before attending an interview for this job?",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "retrieve",
+        "categories": [
+          "resume",
+          "job_description"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6962.57,
+      "explicit_categories": [],
+      "cleaned_question": "What should I prepare before attending an interview for this job?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "interview preparation for job responsibilities",
+          "key qualifications interview prep",
+          "technical requirements interview questions"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "interview preparation for job responsibilities",
+          "key qualifications interview prep",
+          "technical requirements interview questions"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": false,
+      "action_match": true,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P01",
+      "question": "Explain the architecture of my Interview Intelligence Platform.",
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "categories": [
+          "project_documentation"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6960.17,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the architecture of my Interview Intelligence Platform.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "Interview Intelligence Platform architecture",
+          "Interview Intelligence Platform technical architecture"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "Interview Intelligence Platform architecture",
+          "Interview Intelligence Platform technical architecture"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": false,
+      "action_match": true,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P02",
+      "question": "How does my application store uploaded document versions?",
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "categories": [
+          "project_documentation"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7278.58,
+      "explicit_categories": [],
+      "cleaned_question": "How does my application store uploaded document versions?",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "application document version storage architecture",
+          "uploaded document version storage implementation",
+          "document versioning storage design patterns"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "application document version storage architecture",
+          "uploaded document version storage implementation",
+          "document versioning storage design patterns"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P03",
+      "question": "Explain how Qdrant is used in my project.",
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "categories": [
+          "project_documentation",
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6880.86,
+      "explicit_categories": [],
+      "cleaned_question": "Explain how Qdrant is used in my project.",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Qdrant usage in project documentation"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "Qdrant usage in project documentation"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": false,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P04",
+      "question": "What is the difference between my project's ingestion and retrieval processes?",
+      "expected": {
+        "intent": "project_analysis",
+        "action": "retrieve",
+        "categories": [
+          "project_documentation"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6881.14,
+      "explicit_categories": [],
+      "cleaned_question": "What is the difference between my project's ingestion and retrieval processes?",
+      "raw_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "project ingestion process",
+          "project retrieval process"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "project_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "project_documentation"
+        ],
+        "search_queries": [
+          "project ingestion process",
+          "project retrieval process"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "P05",
+      "question": "Explain the technical concepts discussed in my uploaded AI reference document.",
+      "expected": {
+        "intent": "document_question",
+        "action": "retrieve",
+        "categories": [
+          "technical_document"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7127.77,
+      "explicit_categories": [],
+      "cleaned_question": "Explain the technical concepts discussed in my uploaded AI reference document.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "AI reference document technical concepts"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": true,
+        "source_categories": [
+          "technical_document"
+        ],
+        "search_queries": [
+          "AI reference document technical concepts"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A01",
+      "question": "Explain this document.",
+      "expected": {
+        "intent": "document_question",
+        "action": "clarify",
+        "categories": []
+      },
+      "status": "success",
+      "latency_ms": 6801.75,
+      "explicit_categories": [],
+      "cleaned_question": "Explain this document.",
+      "raw_plan": {
+        "intent": "document_question",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you please specify which document you would like me to explain?"
+      },
+      "effective_plan": {
+        "intent": "document_question",
+        "retrieval_required": false,
+        "source_categories": [],
+        "search_queries": [],
+        "needs_clarification": true,
+        "clarification_question": "Could you please specify which document you would like me to explain?"
+      },
+      "predicted_action": "clarify",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A02",
+      "question": "What skills are mentioned in my resume? @resume",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "retrieve",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6849.18,
+      "explicit_categories": [
+        "resume"
+      ],
+      "cleaned_question": "What skills are mentioned in my resume?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills mentioned in resume"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": true,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A03",
+      "question": "Compare my resume with the JD. @resume",
+      "expected": {
+        "intent": "resume_comparison",
+        "action": "clarify",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7035.12,
+      "explicit_categories": [
+        "resume"
+      ],
+      "cleaned_question": "Compare my resume with the JD.",
+      "raw_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume",
+          "job_description"
+        ],
+        "search_queries": [
+          "resume",
+          "job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "resume_comparison",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume",
+          "job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A04",
+      "question": "What skills are mentioned in my JD? @resume",
+      "expected": {
+        "intent": "job_requirement_analysis",
+        "action": "clarify",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 6635.87,
+      "explicit_categories": [
+        "resume"
+      ],
+      "cleaned_question": "What skills are mentioned in my JD?",
+      "raw_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "job_description"
+        ],
+        "search_queries": [
+          "skills listed in job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "job_requirement_analysis",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "skills listed in job description"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": false,
+      "category_match": true,
+      "policy_note": null,
+      "inconsistent_plan": false
+    },
+    {
+      "id": "A05",
+      "question": "What does my resume say about my work experience?",
+      "expected": {
+        "intent": "candidate_skill_assessment",
+        "action": "source_unavailable",
+        "categories": [
+          "resume"
+        ]
+      },
+      "status": "success",
+      "latency_ms": 7152.96,
+      "explicit_categories": [],
+      "cleaned_question": "What does my resume say about my work experience?",
+      "raw_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume work experience"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "effective_plan": {
+        "intent": "candidate_skill_assessment",
+        "retrieval_required": true,
+        "source_categories": [
+          "resume"
+        ],
+        "search_queries": [
+          "resume work experience"
+        ],
+        "needs_clarification": false,
+        "clarification_question": null
+      },
+      "predicted_action": "retrieve",
+      "intent_match": true,
+      "action_match": null,
+      "category_match": null,
+      "policy_note": "Requires active-document availability check.",
+      "inconsistent_plan": false
+    }
+  ]
+}
