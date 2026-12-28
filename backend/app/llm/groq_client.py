@@ -8,6 +8,7 @@ from app.prompts.rag_prompt import (
 
 import json
 from app.schemas.query_schema import QueryPlan
+from app.schemas.response_schema import StructuredAnswer
 
 import re
 from dataclasses import dataclass
@@ -263,32 +264,50 @@ def generate_answer(
     question: str,
     context: str,
     intent: str = "general"
-) -> str:
+) -> StructuredAnswer:
+    """
+    Generate an answer and validate it against the canonical response model.
 
+    Invalid JSON or schema violations are raised to the API layer, which
+    converts them into a controlled 502 response.
+    """
     response = client.chat.completions.create(
         model="openai/gpt-oss-20b",
-
         messages=[
             {
                 "role": "system",
-                "content": RAG_SYSTEM_PROMPT
+                "content": RAG_SYSTEM_PROMPT,
             },
             {
                 "role": "user",
                 "content": RAG_USER_PROMPT.format(
                     intent=intent,
                     context=context,
-                    question=question
-                )
-            }
+                    question=question,
+                ),
+            },
         ],
-
         temperature=0,
         max_completion_tokens=8192,
         reasoning_effort="low",
-        include_reasoning=False
+        include_reasoning=False,
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": "structured_answer",
+                "strict": True,
+                "schema": StructuredAnswer.model_json_schema(),
+            },
+        },
     )
 
-    choice = response.choices[0]
+    content = response.choices[0].message.content
+    if not content:
+        raise ValueError("Answer generation returned an empty response.")
 
-    return choice.message.content
+    try:
+        answer_data = json.loads(content)
+    except json.JSONDecodeError as exc:
+        raise ValueError("Answer generation returned invalid JSON.") from exc
+
+    return StructuredAnswer.model_validate(answer_data)

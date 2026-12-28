@@ -1,8 +1,7 @@
-
 import json
 
-from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.database.database import get_db
 from app.embeddings.encoder import generate_embeddings
@@ -11,6 +10,7 @@ from app.llm.groq_client import (
     understand_query_with_sources,
     resolve_explicit_sources,
 )
+from app.schemas.response_schema import MatchSummary, StructuredAnswer
 from app.services.document_manager import DocumentManager
 from app.vectorstore.qdrant_store import search_chunks
 
@@ -18,26 +18,87 @@ router = APIRouter()
 
 
 class QueryRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1)
     doc_category: str | None = None
 
 
-def build_direct_response(answer: str) -> str:
+class RetrievalMatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    score: float
+    filename: str
+    chunk_id: int
+    text: str
+    doc_category: str
+    document_id: str
+    version_id: str
+    version_number: int
+
+
+class QueryResponse(BaseModel):
+    """Stable response envelope shared by every /query outcome."""
+
+    question: str
+    answer: StructuredAnswer
+    matches: list[RetrievalMatch] = Field(default_factory=list)
+
+
+def build_direct_response(answer: str) -> StructuredAnswer:
+    """Create a validated general response for non-LLM outcomes."""
+    return StructuredAnswer(
+        response_type="general",
+        presentation="conversational",
+        answer=answer,
+        requirements=[],
+        summary=None,
+        recommendations=[],
+    )
+
+
+def finalize_structured_answer(answer: StructuredAnswer) -> StructuredAnswer:
     """
-    Build a response matching the existing adaptive response contract.
+    Calculate resume-comparison counts in the backend.
+
+    The LLM is not trusted to calculate aggregate counts. Requirements
+    with a null assessment remain included in total_requirements but
+    are not included in any assessed-status count.
     """
+    if answer.response_type != "resume_comparison":
+        return answer
 
-    return json.dumps({
-        "response_type": "general",
-        "presentation": "conversational",
-        "answer": answer,
-        "requirements": [],
-        "summary": None,
-        "recommendations": [],
-    })
+    assessments = [item.assessment for item in answer.requirements]
+
+    answer.summary = MatchSummary(
+        total_requirements=len(answer.requirements),
+        satisfied=assessments.count("satisfied"),
+        partially_satisfied=assessments.count("partially_satisfied"),
+        not_demonstrated=assessments.count("not_demonstrated"),
+    )
+    return answer
 
 
-@router.post("/query")
+def build_query_response(
+    question: str,
+    answer: StructuredAnswer,
+    matches: list[dict] | None = None,
+) -> QueryResponse:
+    return QueryResponse(
+        question=question,
+        answer=finalize_structured_answer(answer),
+        matches=matches or [],
+    )
+
+
+def expected_response_type(intent: str) -> str:
+    """Keep the generated response type aligned with the query planner."""
+    return {
+        "job_requirement_analysis": "requirements_analysis",
+        "candidate_skill_assessment": "general",
+        "resume_comparison": "resume_comparison",
+    }.get(intent, "general")
+
+
+@router.post("/query", response_model=QueryResponse)
 def query_documents(
     request: QueryRequest,
     db=Depends(get_db),
@@ -45,71 +106,101 @@ def query_documents(
     # 1. Understand the user's intent and resolve explicit sources.
     plan = understand_query_with_sources(request.question)
 
-    explicit_sources = resolve_explicit_sources(
-        request.question
-    )
+    explicit_sources = resolve_explicit_sources(request.question)
 
     # 2. Handle clarification before retrieval.
     if plan.needs_clarification:
-        return {
-            "question": request.question,
-            "answer": build_direct_response(
+        return build_query_response(
+            question=request.question,
+            answer=build_direct_response(
                 plan.clarification_question
                 or "Could you clarify which document or information you mean?"
             ),
-            "matches": [],
-        }
+        )
 
     # 3. Handle general questions without document retrieval.
     if not plan.retrieval_required:
-        answer = generate_answer(
-            request.question,
-            context="",
-        )
+        try:
+            answer = generate_answer(
+                request.question,
+                context="",
+                intent=plan.intent,
+            )
+        except (ValueError, ValidationError, json.JSONDecodeError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail="The answer service returned an invalid structured response.",
+            ) from exc
 
-        return {
-            "question": request.question,
-            "answer": answer,
-            "matches": [],
-        }
+        if answer.response_type != expected_response_type(plan.intent):
+            raise HTTPException(
+                status_code=502,
+                detail="The answer service returned a response type inconsistent with the query plan.",
+            )
+
+        return build_query_response(request.question, answer)
 
     # 4. Determine the source categories.
     # Explicit @ references take priority over the UI dropdown.
     if explicit_sources.explicit_categories:
         source_categories = explicit_sources.explicit_categories
-
     elif request.doc_category:
         source_categories = [request.doc_category]
-
     else:
         source_categories = plan.source_categories
 
     if not source_categories:
-        return {
-            "question": request.question,
-            "answer": build_direct_response(
+        return build_query_response(
+            request.question,
+            build_direct_response(
                 "I couldn't determine which documents to search. "
                 "Could you specify the source?"
             ),
-            "matches": [],
-        }
+        )
+
+    # Allow general-knowledge fallback only for automatically
+    # selected retrieval in ordinary general questions.
+    allow_general_fallback = (
+        plan.intent == "general"
+        and not explicit_sources.explicit_categories
+        and not request.doc_category
+    )
 
     # 5. Resolve active version IDs from SQLite.
     document_manager = DocumentManager(db)
-
     active_version_ids = document_manager.get_active_version_ids(
         doc_categories=source_categories
     )
 
     if not active_version_ids:
-        return {
-            "question": request.question,
-            "answer": build_direct_response(
+        if allow_general_fallback:
+            try:
+                answer = generate_answer(
+                    request.question,
+                    context="",
+                    intent=plan.intent,
+                )
+            except (ValueError, ValidationError, json.JSONDecodeError) as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail="The answer service returned an invalid structured response.",
+                ) from exc
+
+            if answer.response_type != expected_response_type(plan.intent):
+                raise HTTPException(
+                    status_code=502,
+                    detail="The answer service returned a response type inconsistent with the query plan.",
+                )
+
+            return build_query_response(request.question, answer)
+
+        return build_query_response(
+            request.question,
+            build_direct_response(
                 "There are no active documents available "
                 "in the selected source categories."
             ),
-            "matches": [],
-        }
+        )
 
     # 6. Retrieve using the query plan's search queries.
     search_queries = (
@@ -119,7 +210,6 @@ def query_documents(
     unique_chunks = {}
 
     for subquery in search_queries:
-
         query_vector = generate_embeddings([subquery])[0]
 
         results = search_chunks(
@@ -129,16 +219,8 @@ def query_documents(
             limit=8,
         )
 
-        print(f"\nSubquery: {subquery}")
-
         for result in results:
             payload = result.payload
-
-            print(
-                f"Chunk {payload['chunk_id']} | "
-                f"Score: {result.score:.3f} | "
-                f"{payload['filename']}"
-            )
 
             # Identify a chunk by its specific document version.
             key = (
@@ -164,16 +246,37 @@ def query_documents(
     )
 
     if not merged_results:
-        return {
-            "question": request.question,
-            "answer": build_direct_response(
+        if allow_general_fallback:
+            try:
+                answer = generate_answer(
+                    request.question,
+                    context="",
+                    intent=plan.intent,
+                )
+            except (ValueError, ValidationError, json.JSONDecodeError) as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail="The answer service returned an invalid structured response.",
+                ) from exc
+
+            if answer.response_type != expected_response_type(plan.intent):
+                raise HTTPException(
+                    status_code=502,
+                    detail="The answer service returned a response type inconsistent with the query plan.",
+                )
+
+            return build_query_response(request.question, answer)
+
+        return build_query_response(
+            request.question,
+            build_direct_response(
                 "I couldn't find enough relevant information "
                 "in the active versions of the selected documents."
             ),
-            "matches": [],
-        }
+        )
 
-    # 8. Build evidence and response matches.
+    # 8. Build evidence matches and LLM context.
+
     matches = []
     context_parts = []
 
@@ -203,22 +306,23 @@ def query_documents(
 
     context = "\n\n".join(context_parts)
 
-    print("\n========== RETRIEVED CONTEXT ==========")
-    print(context)
-    print("========== END RETRIEVED CONTEXT ==========\n")
+    # 9. Generate and validate the structured answer.
+    try:
+        answer = generate_answer(
+            question=request.question,
+            context=context,
+            intent=plan.intent,
+        )
+    except (ValueError, ValidationError, json.JSONDecodeError) as exc:
+        raise HTTPException(
+            status_code=502,
+            detail="The answer service returned an invalid structured response.",
+        ) from exc
 
-    # 9. Generate an answer using the original question and evidence.
-    #temp
-    print("DEBUG: Context characters:", len(context), flush=True)
-    print("DEBUG: Context chunks:", len(unique_chunks), flush=True)
-    answer = generate_answer(
-        question=request.question,
-        context=context,
-        intent=plan.intent
-    )
+    if answer.response_type != expected_response_type(plan.intent):
+        raise HTTPException(
+            status_code=502,
+            detail="The answer service returned a response type inconsistent with the query plan.",
+        )
 
-    return {
-        "question": request.question,
-        "answer": answer,
-        "matches": matches,
-    }
+    return build_query_response(request.question, answer, matches)

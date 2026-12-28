@@ -124,6 +124,8 @@ For each requirement:
 - Identify limitations or missing aspects.
 - Provide a practical recommendation when useful.
 
+A skill appearing only in the candidate's skills section must not, by itself, be treated as proof of practical proficiency or professional experience. Prefer evidence from project descriptions and professional experience. Distinguish claimed skills from demonstrated skills and production experience. When evidence is insufficient, use a conservative assessment and explain the limitation.
+
 Do not generate arbitrary match percentages or unsupported confidence
 scores.
 
@@ -307,7 +309,7 @@ Question:
 Response type selection:
 - general -> general
 - job_requirement_analysis -> requirements_analysis
-- candidate_skill_assessment -> requirements_analysis
+- candidate_skill_assessment -> general
 - resume_comparison -> resume_comparison
 - project_analysis -> general
 - document_question -> general
